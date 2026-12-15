@@ -5,14 +5,14 @@ USB Devices: see what is plugged into this computer, get warned about suspicious
 Read-only. It never reads files from a USB drive and never changes a device or any setting.
 Needs only the Python standard library (Python 3.9+). Linux and Windows are tested; macOS uses system_profiler.
 
-Use it inside your menu program (put this file in the system/ folder):
+Use it inside your menu program (put this file in modules/system/):
 
-    from system.usb_devices import usb_devices
+    from modules.system.usb_devices import usb_devices
     ...
     case "7":
         usb_devices()
 
-Or run it alone:   python usb_devices.py
+Or run it alone:   python -m modules.system.usb_devices
 
 What it does
     1. Shows every device with name, maker (looked up from VID:PID), serial number, speed, what it does
@@ -39,6 +39,8 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
+
+from core.common import IS_WINDOWS, ask, ask_int, ask_yes
 
 APP_NAME = "USB Devices"
 SYSFS_USB = Path("/sys/bus/usb/devices")
@@ -694,25 +696,6 @@ def build_report(devices: List[UsbDevice], file_format: str, hide_serials: bool 
 
 # --------------------------------------------------------------------------- menu
 
-def ask(prompt: str) -> str:
-    return input(prompt).strip()
-
-
-def ask_yes(prompt: str, default: bool = False) -> bool:
-    answer = ask(f"{prompt} ({'Y/n' if default else 'y/N'}): ").lower()
-    return default if not answer else answer in ("y", "yes")
-
-
-def ask_int(prompt: str, default: int, low: int, high: int) -> Optional[int]:
-    answer = ask(f"{prompt} [{default}]: ")
-    if not answer:
-        return default
-    if answer.isdigit() and low <= int(answer) <= high:
-        return int(answer)
-    print(f"[!] Enter a number from {low} to {high}.")
-    return None
-
-
 def do_export() -> None:
     devices, problem, _ = collect(show_hubs=True)
     if problem:
@@ -772,7 +755,7 @@ def usb_devices() -> None:
                     print(f"[!] {problem}")
                 security_check(devices, load_trusted() is not None)
         elif choice == "3":
-            seconds = ask_int("Check every how many seconds (Windows needs 3 or more)", 3 if platform.system() == "Windows" else 2, 1, 60)
+            seconds = ask_int("Check every how many seconds (Windows needs 3 or more)", 3 if IS_WINDOWS else 2, 1, 60)
             if seconds is not None:
                 log = Path("usb_events.log") if ask_yes("Also write the events to usb_events.log?") else None
                 watch(seconds, log)

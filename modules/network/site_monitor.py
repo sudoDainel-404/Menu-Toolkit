@@ -1,13 +1,12 @@
 """Website Status Monitor: check several websites repeatedly and show up/down status."""
 import http.client
-import os
 import ssl
 import time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
-from modules.network.common import (IS_WINDOWS, USER_AGENT, ask, ask_int, clean_host,
-                            format_duration)
+from core.common import (USER_AGENT, ask, ask_int, clean_host,
+                            clear_screen, format_duration)
 
 DEFAULT_SITES = "https://example.com, https://www.wikipedia.org"
 
@@ -105,13 +104,6 @@ def render(states, events, started):
         lines.append("Changes:")
         lines.extend(f"  {e}" for e in events[-6:])
     return lines
-
-
-def clear_screen():
-    if IS_WINDOWS:
-        os.system("cls")
-    else:
-        print("\033[2J\033[H", end="")
 
 
 def monitor(urls, interval, max_rounds=None, draw=True):

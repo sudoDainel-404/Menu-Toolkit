@@ -1,7 +1,7 @@
 """MTU Finder: find the largest packet that reaches a host without fragmentation."""
 import re
 
-from modules.network.common import IS_MAC, IS_WINDOWS, ask, clean_host, run_cmd
+from core.common import IS_MAC, IS_WINDOWS, ask, clean_host, run_cmd
 
 IP_ICMP_HEADERS = 28  # 20 bytes IPv4 header + 8 bytes ICMP header
 TTL_RE = re.compile(r"ttl\s*=\s*\d+", re.I)

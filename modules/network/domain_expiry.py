@@ -3,12 +3,9 @@ import re
 import time
 from datetime import datetime, timezone
 
-try:  # the WHOIS tool built earlier in this project
-    from modules.network.whois_lookup import whois_lookup
-except ImportError:
-    whois_lookup = None
+from modules.network.whois_lookup import whois_lookup
 
-from modules.network.common import ask, clean_host
+from core.common import ask, clean_host
 
 EXPIRY_KEYS = (
     r"registry expiry date|registrar registration expiration date|expiration date|"
@@ -67,10 +64,6 @@ def status_for(days):
 
 def domain_expiry():
     """Interactive expiry checker (to be called from the menu)."""
-    if whois_lookup is None:
-        print("[!] This tool needs network/whois_lookup.py (the WHOIS tool) in the same folder.")
-        return
-
     raw = ask("Enter domain(s), comma separated (e.g. example.com, example.org): ")
     domains = []
     for item in raw.split(","):

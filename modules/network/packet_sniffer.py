@@ -9,7 +9,7 @@ import struct
 import sys
 import time
 
-from modules.network.common import IS_MAC, IS_WINDOWS, ask, ask_int, ask_yes
+from core.common import IS_MAC, IS_WINDOWS, ask, ask_int, ask_yes
 
 TCP_FLAGS = [(0x02, "SYN"), (0x10, "ACK"), (0x01, "FIN"), (0x04, "RST"), (0x08, "PSH"), (0x20, "URG")]
 PROTOCOLS = {1: "ICMP", 6: "TCP", 17: "UDP", 2: "IGMP", 41: "IPv6", 47: "GRE", 50: "ESP"}
@@ -84,7 +84,7 @@ def open_sniffer(local_ip):
 
 def packet_sniffer():
     """Interactive packet viewer (to be called from the menu)."""
-    from network.common import get_local_ip
+    from core.common import get_local_ip
 
     print("[i] Educational tool: it shows headers only (who talks to whom), never the content.")
     print("[i] Use it only on your own computer and network. It needs administrator/root rights.\n")

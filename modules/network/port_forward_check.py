@@ -3,7 +3,7 @@ import ipaddress
 import socket
 import threading
 
-from modules.network.common import ask, ask_int, ask_yes, fetch_public_ip, get_local_ip
+from core.common import ask, ask_int, ask_yes, fetch_public_ip, get_local_ip
 
 
 def parse_port(text):

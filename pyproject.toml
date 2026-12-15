@@ -1,0 +1,24 @@
+[project]
+name = "menu-toolkit"
+version = "2.0.0"
+description = "A cross-platform (Windows / Linux / macOS) terminal toolkit of 39 network, system and security tools behind one menu."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+full = ["psutil>=5.9", "cryptography>=41.0"]
+
+[project.scripts]
+menu-toolkit = "main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main", "version"]
+
+[tool.setuptools.packages.find]
+include = ["core", "core.*", "utils", "utils.*", "modules", "modules.*"]

@@ -6,7 +6,7 @@ import socket
 import threading
 import time
 
-from modules.network.common import ask, ask_int, ask_yes, clean_path, get_local_ip
+from core.common import ask, ask_int, ask_yes, clean_path, get_local_ip
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):

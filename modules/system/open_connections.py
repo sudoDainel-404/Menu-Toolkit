@@ -5,6 +5,8 @@ try:
 except ImportError:
     psutil = None
 
+from core.common import run_menu
+
 # Connection states worth filtering on
 STATES = {
     "1": ("ESTABLISHED", "Active connections"),
@@ -122,25 +124,10 @@ def open_connections():
         print("[!] psutil is not installed. Run: pip install psutil")
         return
 
-    while True:
-        choice = input(
-            "\nOpen Connections: \n > 1.established \n > 2.listening ports"
-            " \n > 3.udp \n > 4.per process summary \n > 5.search"
-            " \n > 0.back \n>>>"
-        ).strip()
-
-        match choice:
-            case "1":
-                show_by_state("ESTABLISHED")
-            case "2":
-                show_by_state("LISTEN")
-            case "3":
-                show_udp()
-            case "4":
-                show_summary()
-            case "5":
-                search_connections()
-            case "0":
-                return
-            case _:
-                print("Invalid command. Try '1' to '5' or '0'.")
+    run_menu("Open Connections", {
+        "1": ("established", lambda: show_by_state("ESTABLISHED")),
+        "2": ("listening ports", lambda: show_by_state("LISTEN")),
+        "3": ("udp", show_udp),
+        "4": ("per process summary", show_summary),
+        "5": ("search", search_connections),
+    })

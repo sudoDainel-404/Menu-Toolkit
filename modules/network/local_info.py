@@ -2,7 +2,7 @@
 import re
 import socket
 
-from modules.network.common import (IS_MAC, IS_WINDOWS, format_bytes, get_local_ip,
+from core.common import (IS_MAC, IS_WINDOWS, format_bytes, get_local_ip,
                             run_cmd)
 from modules.network.dns_client import get_system_dns
 

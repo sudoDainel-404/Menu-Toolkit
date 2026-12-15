@@ -1,20 +1,8 @@
 import os
 import shutil
 import string
-import platform
 
-
-def format_bytes(size):
-    """Convert bytes to a readable string (e.g. 8589934592 -> 8.00 GB)."""
-    for unit in ("B", "KB", "MB", "GB", "TB"):
-        if size < 1024:
-            return f"{size:.2f} {unit}"
-        size /= 1024
-    return f"{size:.2f} PB"
-
-
-def clean_path(raw):
-    return raw.strip().strip('"').strip("'")
+from core.common import IS_WINDOWS, clean_path, format_bytes, run_menu
 
 
 def ask_path():
@@ -33,7 +21,7 @@ def bar(percent, width=20):
 
 def get_drives():
     """Return the list of drive roots (C:\\, D:\\ on Windows, / on Linux/Mac)."""
-    if platform.system() == "Windows":
+    if IS_WINDOWS:
         return [f"{d}:\\" for d in string.ascii_uppercase if os.path.exists(f"{d}:\\")]
     return ["/"]
 
@@ -173,20 +161,8 @@ def show_largest_files():
 
 def disk_usage():
     """Disk usage menu (to be called from the System menu)."""
-    while True:
-        choice = input(
-            "\nDisk Usage: \n > 1.drives \n > 2.folder sizes"
-            " \n > 3.largest files \n > 0.back \n>>>"
-        ).strip()
-
-        match choice:
-            case "1":
-                show_drives()
-            case "2":
-                show_folder_sizes()
-            case "3":
-                show_largest_files()
-            case "0":
-                return
-            case _:
-                print("Invalid command. Try '1', '2', '3' or '0'.")
+    run_menu("Disk Usage", {
+        "1": ("drives", show_drives),
+        "2": ("folder sizes", show_folder_sizes),
+        "3": ("largest files", show_largest_files),
+    })

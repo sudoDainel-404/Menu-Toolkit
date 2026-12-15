@@ -1,9 +1,7 @@
 """Network Monitor: live download/upload speed of every network interface."""
-import os
 import time
 
-from modules.network.common import (IS_WINDOWS, ask_int, format_bytes, format_rate,
-                            sparkline)
+from core.common import ask_int, clear_screen, format_bytes, format_rate, sparkline
 
 try:
     import psutil
@@ -25,13 +23,6 @@ def rates(previous, current, seconds):
         up = max(0, now.bytes_sent - before.bytes_sent) / seconds
         result[name] = (down, up)
     return result
-
-
-def clear_screen():
-    if IS_WINDOWS:
-        os.system("cls")
-    else:
-        print("\033[2J\033[H", end="")
 
 
 def active_names(counters, stats):

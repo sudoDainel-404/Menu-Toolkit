@@ -7,7 +7,7 @@ import struct
 import threading
 import time
 
-from modules.network.common import (ask, ask_int, ask_yes, clean_host, clean_path,
+from core.common import (ask, ask_int, ask_yes, clean_host, clean_path,
                             format_bytes, get_local_ip)
 
 DEFAULT_PORT = 5001

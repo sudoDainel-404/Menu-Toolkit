@@ -2,7 +2,7 @@
 import ipaddress
 from concurrent.futures import ThreadPoolExecutor
 
-from modules.network.common import ask, clean_host
+from core.common import ask, clean_host
 from modules.network.dns_client import DNSError, resolve
 
 # (name, zone). A listing is an A record answer in 127.0.0.0/8.

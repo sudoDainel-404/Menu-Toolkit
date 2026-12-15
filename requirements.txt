@@ -1,4 +1,16 @@
-typer>=0.9.0
-psutil>=5.9.0
-crytography>=41.0.0
-phonenumbers>=9.0.45
+# Menu Toolkit works with just the Python standard library (3.10+).
+# These two packages are optional: every tool that uses one of them
+# detects its absence at runtime and either falls back to a simpler
+# method or prints a clear message telling you what to install.
+#
+#   psutil        -- richer process / connection / interface info
+#                    (system_info, process_viewer, open_connections,
+#                    network_monitor, local_info, security_audit)
+#   cryptography  -- password-based file/text encryption and the
+#                    encrypted TOTP/token vault (crypto_tool, totp_tool,
+#                    token_generator)
+#
+# Install both to get every tool at full strength:
+#   pip install -r requirements.txt
+psutil>=5.9
+cryptography>=41.0

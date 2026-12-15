@@ -5,14 +5,7 @@ try:
 except ImportError:
     psutil = None
 
-
-def format_bytes(size):
-    """Convert bytes to a readable string (e.g. 8589934592 -> 8.00 GB)."""
-    for unit in ("B", "KB", "MB", "GB", "TB"):
-        if size < 1024:
-            return f"{size:.1f} {unit}"
-        size /= 1024
-    return f"{size:.1f} PB"
+from core.common import format_bytes, run_menu
 
 
 def collect_processes():
@@ -121,22 +114,9 @@ def process_viewer():
         print("[!] psutil is not installed. Run: pip install psutil")
         return
 
-    while True:
-        choice = input(
-            "\nProcess Viewer: \n > 1.top by memory \n > 2.top by cpu"
-            " \n > 3.search by name \n > 4.terminate process \n > 0.back \n>>>"
-        ).strip()
-
-        match choice:
-            case "1":
-                show_top("memory")
-            case "2":
-                show_top("cpu")
-            case "3":
-                search_process()
-            case "4":
-                kill_process()
-            case "0":
-                return
-            case _:
-                print("Invalid command. Try '1', '2', '3', '4' or '0'.")
+    run_menu("Process Viewer", {
+        "1": ("top by memory", lambda: show_top("memory")),
+        "2": ("top by cpu", lambda: show_top("cpu")),
+        "3": ("search by name", search_process),
+        "4": ("terminate process", kill_process),
+    })

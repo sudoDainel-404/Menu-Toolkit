@@ -1,7 +1,7 @@
 """Wi-Fi Info: current connection, signal strength and nearby networks of THIS computer."""
 import re
 
-from modules.network.common import IS_MAC, IS_WINDOWS, ask, ask_yes, run_cmd
+from core.common import IS_MAC, IS_WINDOWS, ask, ask_yes, run_cmd
 
 
 def signal_text(percent):

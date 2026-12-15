@@ -2,7 +2,7 @@
 import textwrap
 from concurrent.futures import ThreadPoolExecutor
 
-from modules.network.common import ask, clean_host, is_ip
+from core.common import ask, clean_host, is_ip
 from modules.network.dns_client import DNSError, get_system_dns, resolve, reverse_name
 
 RECORD_TYPES = ["A", "AAAA", "CNAME", "NS", "MX", "TXT", "SOA", "CAA"]

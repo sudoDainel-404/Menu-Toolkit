@@ -5,7 +5,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlparse
 
-from modules.network.common import USER_AGENT, ask, clean_host
+from core.common import USER_AGENT, ask, clean_host
 
 MAX_BYTES = 3_000_000
 

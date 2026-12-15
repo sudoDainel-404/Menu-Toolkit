@@ -1,7 +1,7 @@
 """Email Records Checker: MX, SPF, DKIM and DMARC settings of a domain."""
 from concurrent.futures import ThreadPoolExecutor
 
-from modules.network.common import ask, clean_host
+from core.common import ask, clean_host
 from modules.network.dns_client import DNSError, resolve
 
 MARKS = {"ok": "[+]", "warn": "[!]", "fail": "[-]", "info": "[i]"}

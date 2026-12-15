@@ -8,7 +8,7 @@ import socket
 import struct
 import time
 
-from modules.network.common import IS_MAC, IS_WINDOWS, run_cmd
+from core.common import IS_MAC, IS_WINDOWS, run_cmd
 
 DNS_PORT = 53
 QTYPES = {"A": 1, "NS": 2, "CNAME": 5, "SOA": 6, "PTR": 12, "MX": 15,

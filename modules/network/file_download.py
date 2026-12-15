@@ -6,7 +6,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import unquote, urlparse
 
-from modules.network.common import (USER_AGENT, ask, ask_yes, clean_host,
+from core.common import (USER_AGENT, ask, ask_yes, clean_host,
                             format_bytes, format_duration)
 
 CHUNK = 64 * 1024

@@ -1,17 +1,21 @@
 import ipaddress
-import platform
 import socket
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+from core.common import IS_MAC, IS_WINDOWS
 
 MAX_HOSTS = 1024  # safety limit for one scan
 
 
 def ping_once(ip, timeout_ms=1000):
     """Ping one host once. Returns (ip, is_alive, response_ms)."""
-    if platform.system().lower() == "windows":
+    if IS_WINDOWS:
         cmd = ["ping", "-n", "1", "-w", str(timeout_ms), ip]
+    elif IS_MAC:
+        # BSD/macOS ping's -W is in milliseconds (Linux's is in whole seconds).
+        cmd = ["ping", "-c", "1", "-W", str(max(1, timeout_ms)), ip]
     else:
         cmd = ["ping", "-c", "1", "-W", str(max(1, timeout_ms // 1000)), ip]
 

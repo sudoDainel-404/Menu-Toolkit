@@ -3,7 +3,7 @@ import re
 import socket
 import time
 
-from modules.network.common import ask, ask_int, clean_host, stats
+from core.common import ask, ask_int, clean_host, stats
 
 MAX_PORTS = 100
 
