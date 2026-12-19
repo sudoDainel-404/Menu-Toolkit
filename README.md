@@ -13,7 +13,7 @@ with just the Python standard library; two tools get extra features if
 Requires **Python 3.10+** (the menus use `match`/`case`).
 
 ```bash
-git clone https://github.com/sudo-root-750/Menu-Toolkit.git
+git clone https://github.com/sudoDaniel-404/Menu-Toolkit.git
 cd Menu-Toolkit
 pip install -r requirements.txt   # optional, see below
 ```
